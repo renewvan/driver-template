@@ -32,7 +32,7 @@ class MqttConfig:
 
 @dataclass(frozen=True)
 class DeviceConfig:
-    id: str  # topic path segment, e.g. renewvan/__ENTITY__/<id>/...
+    id: str  # topic path segment, e.g. renewvan/entity/__ENTITY__/<id>/...
     update_interval_ms: int
     # TODO: add __ENTITY_TITLE__-specific fields here (e.g. serial port,
     # baud rate, I2C address, remote feed host) -- see driver-tank's
