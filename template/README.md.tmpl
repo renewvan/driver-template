@@ -21,7 +21,7 @@ below is resolved and implemented.
       hardware directly, like driver-tank's ADS1115) or remap an existing feed
       (like driver-venus's Victron remap)?
 - [ ] **Topics published** — replace the section below with the real
-      `renewvan/__ENTITY__/<id>/<property>` fields, split into identity
+      `renewvan/entity/__ENTITY__/<id>/<property>` fields, split into identity
       (published once) vs live (republished every poll). See driver-tank's
       README "Topics published" section for the shape to match.
 - [ ] **Hub schema** — does __ENTITY_TITLE__ extend an existing
@@ -45,7 +45,10 @@ below is resolved and implemented.
 
 ## Topics published
 
-TODO — see the design checklist above.
+This Driver's own topics, under `renewvan/driver/__DRIVER__/` (hub ADR 0039):
+`info` (retained Driver info, published before `online`) and `health`
+(bare `online` / `offline`, retained, also the LWT). Entity fields: TODO —
+see the design checklist above.
 
 ## Wiring
 

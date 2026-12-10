@@ -18,8 +18,9 @@ from __PACKAGE__.config import MqttConfig
 
 logger = logging.getLogger(__name__)
 
-HEALTH_TOPIC = "renewvan/__DRIVER__/health"
-INFO_TOPIC = "renewvan/__DRIVER__/info"
+# A Driver's own topics live under renewvan/driver/<key>/ (hub ADR 0039).
+HEALTH_TOPIC = "renewvan/driver/__DRIVER__/health"
+INFO_TOPIC = "renewvan/driver/__DRIVER__/info"
 
 
 class Publisher:

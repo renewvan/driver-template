@@ -43,8 +43,15 @@ def test_scaffold_produces_expected_layout(tmp_path: Path) -> None:
     assert "__PACKAGE__" not in pyproject
 
     driver = (target / "driver_gps" / "driver.py").read_text()
-    assert "renewvan/gps/" in driver
+    # Topic kinds (hub ADR 0039): instances under renewvan/entity/, the Driver's own under
+    # renewvan/driver/<key>/.
+    assert "renewvan/entity/gps/" in driver
     assert "__ENTITY__" not in driver
+
+    publisher = (target / "driver_gps" / "publisher.py").read_text()
+    assert 'HEALTH_TOPIC = "renewvan/driver/gps/health"' in publisher
+    assert 'INFO_TOPIC = "renewvan/driver/gps/info"' in publisher
+    assert (target / "tests" / "test_topics.py").exists()
 
     readme = (target / "README.md").read_text()
     assert "Test GPS device" in readme
