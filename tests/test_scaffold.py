@@ -34,6 +34,7 @@ def test_scaffold_produces_expected_layout(tmp_path: Path) -> None:
     manifest = json.loads((target / "manifest.json").read_text())
     assert manifest["driver"] == "gps"
     assert manifest["publishes"] == ["gps"]
+    assert manifest["source"] == "https://github.com/renewvan/driver-gps"
     assert "version" not in manifest and "board_serial" not in manifest
     assert not list(target.rglob("*.tmpl"))
 
@@ -59,6 +60,28 @@ def test_scaffold_produces_expected_layout(tmp_path: Path) -> None:
 
     license_text = (target / "LICENSE").read_text()
     assert "Renewvan" in license_text
+
+
+def test_scaffold_owner_sets_the_source_url(tmp_path: Path) -> None:
+    target = tmp_path / "driver-gps"
+    subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--owner", "acme-labs", "gps", "GPS", "Test GPS device", str(target)],
+        check=True,
+    )
+    manifest = json.loads((target / "manifest.json").read_text())
+    assert manifest["source"] == "https://github.com/acme-labs/driver-gps"
+
+
+def test_scaffold_rejects_invalid_owner(tmp_path: Path) -> None:
+    target = tmp_path / "driver-gps"
+    result = subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--owner", "acme/evil", "gps", "GPS", "Test GPS device", str(target)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert "owner" in result.stderr
+    assert not target.exists()
 
 
 def test_scaffold_rejects_invalid_entity_slug(tmp_path: Path) -> None:
