@@ -25,8 +25,11 @@ Normally through the `renewvan-create-driver` skill (`renewvan/skills`), which a
 By hand:
 
 ```bash
-python3 scripts/scaffold.py <entity-slug> "<Entity Title>" "<description>" ../driver-<entity>
+python3 scripts/scaffold.py [--owner <github-owner>] <entity-slug> "<Entity Title>" "<description>" ../driver-<entity>
 ```
+
+`--owner` is the GitHub user or org the repo will live under (default `renewvan`); it sets the
+manifest's `source` URL, `https://github.com/<owner>/driver-<entity>`.
 
 The generated `driver.py` ships a deliberate `NotImplementedError`; design and implementation are the
 next step.
